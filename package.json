@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "main": "./src/app.js",
   "scripts": {
-    "build:css": "tailwindcss -i ./src/static/CSS/main.css -o ./src/static/CSS/output.css --watch",
-    "dev": "concurrently \"npm run dev:app\" \"npm run dev:server\" \"npm run build:css\"",
-    "dev:app": "nodemon ./src/app.js",
-    "start": "concurrently \"npm run start:app\" \"npm run start:server\"",
-    "start:app": "node ./src/app.js",
-    "dev:server": "nodemon ./src/Server/Server.js",
-    "start:server": "node ./src/Server/Server.js"
+    "build:css": "node init && tailwindcss -i ./src/static/CSS/main.css -o ./src/static/CSS/output.css --watch",
+    "dev": "node init && concurrently \"npm run dev:app\" \"npm run dev:server\" \"npm run build:css\"",
+    "dev:app": "node init && nodemon ./src/app.js",
+    "start": "node init && concurrently \"npm run start:app\" \"npm run start:server\"",
+    "start:app": "node init && node ./src/app.js",
+    "dev:server": "node init && nodemon ./src/Server/Server.js",
+    "start:server": "node init && node ./src/Server/Server.js"
   },
   "keywords": [],
   "author": "",
